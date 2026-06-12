@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Silva Arts Studio | Futebol & Arte</title>
+    <!-- Google Fonts para tipografia moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a; /* fundo escuro base preto */
+            color: #f5f5f5;
+            scroll-behavior: smooth;
+        }
+
+        /* Paleta: Roxo, Amarelo, Preto */
+        :root {
+            --roxo: #8b5cf6;      /* roxo vibrante */
+            --roxo-escuro: #6d28d9;
+            --amarelo: #facc15;    /* amarelo energia */
+            --amarelo-escuro: #eab308;
+            --preto: #111111;
+            --preto-claro: #1f1f1f;
+            --cinza: #2a2a2a;
+            --branco: #ffffff;
+        }
+
+        /* Layout e estrutura */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* NAVBAR dinâmica */
+        .navbar {
+            background: rgba(17, 17, 17, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.3);
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--roxo), var(--amarelo));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--amarelo);
+            background: none;
+            -webkit-background-clip: unset;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-links li button {
+            background: transparent;
+            border: none;
+            color: #e2e2e2;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: all 0.25s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .nav-links li button:hover {
+            background: var(--roxo);
+            color: var(--preto);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(139, 92, 246, 0.3);
+        }
+
+        .nav-links li button.active {
+            background: var(--amarelo);
+            color: var(--preto);
+            box-shadow: 0 0 8px var(--amarelo);
+        }
+
+        /* seções gerais */
+        .page-section {
+            display: none;
+            padding: 3rem 0 5rem 0;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .page-section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* cards e blocos dinâmicos */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--preto-claro);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--amarelo);
+            box-shadow: 0 25px 35px -12px rgba(250, 204, 21, 0.2);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: var(--amarelo);
+        }
+
+        .btn-dynamic {
+            background: linear-gradient(90deg, var(--roxo), var(--roxo-escuro));
+            border: none;
+            color: white;
+            padding: 0.7rem 1.4rem;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-dynamic:hover {
+            background: linear-gradient(90deg, var(--amarelo), #f59e0b);
+            color: var(--preto);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--amarelo);
+        }
+
+        /* Hero da Home */
+        .hero {
+            background: radial-gradient(circle at 20% 30%, #1a1a2e, #0b0b0b);
+            border-radius: 48px;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            border-left: 6px solid var(--amarelo);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, var(--roxo), var(--amarelo));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* galeria projetos */
+        .project-item {
+            background: #1e1e2a;
+            border-radius: 32px;
+            overflow: hidden;
+            transition: 0.2s;
+        }
+
+        /* formulário contato */
+        .contact-form {
+            background: var(--preto-claro);
+            padding: 2rem;
+            border-radius: 36px;
+            max-width: 700px;
+            margin: 0 auto;
+            border: 1px solid #3a2c4a;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            background: #0f0f0f;
+            border: 1px solid #3a3a4a;
+            border-radius: 28px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--amarelo);
+            box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.2);
+        }
+
+        .venda-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .produto-card {
+            background: #171717;
+            border-radius: 30px;
+            padding: 1rem 1rem 1.5rem;
+            text-align: center;
+            transition: 0.2s;
+            border-bottom: 3px solid var(--roxo);
+        }
+
+        .produto-card:hover {
+            border-bottom-color: var(--amarelo);
+            transform: translateY(-6px);
+        }
+
+        .preco {
+            color: var(--amarelo);
+            font-weight: 800;
+            font-size: 1.6rem;
+            margin: 0.5rem 0;
+        }
+
+        footer {
+            background: #0c0c0c;
+            margin-top: 4rem;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #2a2a2a;
+            color: #aaa;
+        }
+
+        @media (max-width: 760px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-container">
+        <div class="logo">SILVA ARTS <span>STUDIO</span> ⚽</div>
+        <ul class="nav-links">
+            <li><button class="nav-btn active" data-page="home"><i class="fas fa-home"></i> Home</button></li>
+            <li><button class="nav-btn" data-page="historia"><i class="fas fa-book-open"></i> História</button></li>
+            <li><button class="nav-btn" data-page="projetos"><i class="fas fa-futbol"></i> Projetos</button></li>
+            <li><button class="nav-btn" data-page="venda"><i class="fas fa-tag"></i> Venda</button></li>
+            <li><button class="nav-btn" data-page="contato"><i class="fas fa-envelope"></i> Contato</button></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="container">
+    <!-- HOME section -->
+    <section id="home" class="page-section active-section">
+        <div class="hero">
+            <h1>Silva Arts Studio <br> <span style="color: var(--amarelo);">Arte que move o jogo</span></h1>
+            <p style="margin-top: 1rem; font-size: 1.2rem;">Criações exclusivas para amantes do futebol: camisas, arte de estádio, pinturas e colecionáveis.</p>
+            <button class="btn-dynamic" id="exploreBtn"><i class="fas fa-arrow-right"></i> Explorar Coleções</button>
+        </div>
+        <h2 style="font-size: 2rem; margin: 2rem 0 1rem; border-left: 5px solid var(--amarelo); padding-left: 1rem;">⚡ Destaques da Semana</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <img class="card-img" src="https://images.unsplash.com/photo-1522778119026-d647f0598a1e?w=600&h=400&fit=crop" alt="Camisa artística">
+                <div class="card-content">
+                    <h3>Camisa Legacy</h3>
+                    <p>Edição limitada com grafismos em roxo e amarelo, tecnica silk art.</p>
+                    <button class="btn-dynamic">Ver detalhes <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://images.unsplash.com/photo-1579952363873-27f3aade503c?w=600&h=400&fit=crop" alt="Bola de futebol arte">
+                <div class="card-content">
+                    <h3>Bola Arte Rara</h3>
+                    <p>Pintura manual, inspirada no "Jogo Bonito".</p>
+                    <button class="btn-dynamic">Comprar <i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&h=400&fit=crop" alt="Pôster estádio">
+                <div class="card-content">
+                    <h3>Pôster Maracanã</h3>
+                    <p>Ilustração autoral com mix de aquarela digital.</p>
+                    <button class="btn-dynamic">Garantir <i class="fas fa-heart"></i></button>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 3rem; background: #1a1a1a; border-radius: 32px; padding: 1.5rem; text-align: center;">
+            <i class="fas fa-quote-left" style="color: var(--amarelo); font-size: 2rem;"></i>
+            <p style="font-size: 1.2rem;">"O futebol é a arte mais bonita, e nós a transformamos em peças únicas." — Fundador Silva</p>
+        </div>
+    </section>
+
+    <!-- HISTÓRIA -->
+    <section id="historia" class="page-section">
+        <h2 style="font-size: 2.5rem; color: var(--amarelo);"><i class="fas fa-history"></i> Nossa História</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;">
+            <div style="flex: 1; min-width: 240px;">
+                <img src="https://images.unsplash.com/photo-1518091043644-c8d6d6bfb983?w=500&h=350&fit=crop" style="width: 100%; border-radius: 32px; border: 2px solid var(--roxo);" alt="atelier">
+            </div>
+            <div style="flex: 2;">
+                <p style="line-height: 1.6; font-size: 1.1rem;">Fundado em 2018 por Lucas Silva, o <strong>Silva Arts Studio</strong> nasceu da paixão por futebol e artes visuais. Começamos customizando camisas para times amadores e hoje produzimos itens colecionáveis para torcedores de todo o Brasil. Nossa identidade combina a energia do amarelo, a criatividade do roxo e a sofisticação do preto. Cada obra resgata memórias de craques, estádios e momentos épicos.</p>
+                <br>
+                <p>Já colaboramos com projetos sociais, exposições em museus do futebol e desenvolvemos uniformes conceituais. Acreditamos que a arte do futebol vai além do gramado — ela vive nas cores, nas texturas e na alma de cada torcedor.</p>
+                <button class="btn-dynamic" style="margin-top: 1.5rem;">Conheça nossa trajetória <i class="fas fa-trophy"></i></button>
+            </div>
+        </div>
+        <div class="cards-grid" style="margin-top: 3rem;">
+            <div class="card"><div class="card-content"><i class="fas fa-palette" style="font-size: 2.5rem; color: var(--amarelo);"></i><h3>+120 obras</h3><p>Peças únicas produzidas</p></div></div>
+            <div class="card"><div class="card-content"><i class="fas fa-users" style="font-size: 2.5rem; color: var(--amarelo);"></i><h3>15 parceiros</h3><p>Times e lojas conceito</p></div></div>
+            <div class="card"><div class="card-content"><i class="fas fa-globe" style="font-size: 2.5rem; color: var(--amarelo);"></i><h3>5 países</h3><p>Arte que cruza fronteiras</p></div></div>
+        </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="page-section">
+        <h2 style="font-size: 2.5rem;"><i class="fas fa-drafting-compass"></i> Projetos Especiais</h2>
+        <div class="cards-grid">
+            <div class="project-item card">
+                <img class="card-img" src="https://images.unsplash.com/photo-1551958219-acbc608c6377?w=600&h=400&fit=crop" alt="mural estádio">
+                <div class="card-content">
+                    <h3>Mural "Ídolos Eternos"</h3>
+                    <p>Painel de 20 metros no centro cultural, retratando Pelé, Marta e Ronaldinho com técnica mista.</p>
+                    <button class="btn-dynamic">Ver projeto <i class="fas fa-image"></i></button>
+                </div>
+            </div>
+            <div class="project-item card">
+                <img class="card-img" src="https://images.unsplash.com/photo-1552667466-07770ae110d0?w=600&h=400&fit=crop" alt="camisa conceito">
+                <div class="card-content">
+                    <h3>Coleção Afro-Futebol</h3>
+                    <p>Linha de camisas com estampas que exaltam a cultura preta no futebol brasileiro.</p>
+                    <button class="btn-dynamic">Explorar <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="project-item card">
+                <img class="card-img" src="https://images.unsplash.com/photo-1517462964-21fdcec3f6e5?w=600&h=400&fit=crop" alt="intervenção urbana">
+                <div class="card-content">
+                    <h3>Intervenção Urbana</h3>
+                    <p>Grafites em quadras comunitárias, unindo roxo, amarelo e preto para revitalizar espaços.</p>
+                    <button class="btn-dynamic">Saiba mais <i class="fas fa-hand-peace"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VENDA (Itens futbolísticos) -->
+    <section id="venda" class="page-section">
+        <h2 style="font-size: 2.5rem;"><i class="fas fa-store"></i> Loja Oficial</h2>
+        <p style="margin-bottom: 2rem;">Adquira produtos autorais, edições limitadas e o melhor do design futebolístico.</p>
+        <div class="venda-grid">
+            <div class="produto-card">
+                <img src="https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=300&h=200&fit=crop" style="width:100%; border-radius: 24px;" alt="camisa roxa">
+                <h3>Camisa Aurora</h3>
+                <p>Roxo com detalhes amarelo, dry-fit.</p>
+                <div class="preco">R$ 189,90</div>
+                <button class="btn-dynamic">Comprar <i class="fas fa-shopping-bag"></i></button>
+            </div>
+            <div class="produto-card">
+                <img src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=300&h=200&fit=crop" style="width:100%; border-radius: 24px;" alt="bola personalizada">
+                <h3>Bola Colecionador</h3>
+                <p>Assinatura Silva Arts, numerada.</p>
+                <div class="preco">R$ 279,00</div>
+                <button class="btn-dynamic">Reservar</button>
+            </div>
+            <div class="produto-card">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=300&h=200&fit=crop" style="width:100%; border-radius: 24px;" alt="bone">
+                <h3>Boné Code Black</h3>
+                <p>Preto com bordado amarelo futebolístico.</p>
+                <div class="preco">R$ 99,90</div>
+                <button class="btn-dynamic">Adicionar</button>
+            </div>
+            <div class="produto-card">
+                <img src="https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb3?w=300&h=200&fit=crop" style="width:100%; border-radius: 24px;" alt="pôster">
+                <h3>Pôster Lendário</h3>
+                <p>Edição 500 unidades, assinado.</p>
+                <div class="preco">R$ 69,90</div>
+                <button class="btn-dynamic">Garantir</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="page-section">
+        <h2 style="font-size: 2.5rem;"><i class="fas fa-address-card"></i> Fale conosco</h2>
+        <div class="contact-form">
+            <form id="formContato">
+                <div class="form-group">
+                    <input type="text" id="nome" placeholder="Seu nome" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="E-mail" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="4" placeholder="Mensagem sobre artes, encomendas ou parcerias..." id="mensagem"></textarea>
+                </div>
+                <button type="submit" class="btn-dynamic" style="width:100%; justify-content:center;"><i class="fas fa-paper-plane"></i> Enviar mensagem</button>
+                <p id="formFeedback" style="margin-top: 1rem; color: var(--amarelo); text-align: center;"></p>
+            </form>
+        </div>
+        <div style="display: flex; justify-content: center; gap: 2rem; margin: 2rem 0;">
+            <div><i class="fab fa-instagram" style="font-size: 2rem; color: var(--roxo);"></i> <p>@silvaartsstudio</p></div>
+            <div><i class="fab fa-whatsapp" style="font-size: 2rem; color: var(--amarelo);"></i> <p>+55 11 99999-8888</p></div>
+            <div><i class="fas fa-envelope" style="font-size: 2rem; color: var(--roxo);"></i> <p>contato@silvaarts.com</p></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2025 Silva Arts Studio — Arte, futebol e identidade. Todos os direitos reservados. ⚡💜💛🖤</p>
+</footer>
+
+<script>
+    // navegação entre seções com classe active
+    const sections = document.querySelectorAll('.page-section');
+    const navBtns = document.querySelectorAll('.nav-btn');
+
+    function activatePage(pageId) {
+        sections.forEach(section => {
+            section.classList.remove('active-section');
+            if(section.id === pageId) {
+                section.classList.add('active-section');
+            }
+        });
+        navBtns.forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.getAttribute('data-page') === pageId) {
+                btn.classList.add('active');
+            }
+        });
+    }
+
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const page = btn.getAttribute('data-page');
+            if(page) activatePage(page);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+
+    // Botão explorar da home
+    const exploreBtn = document.getElementById('exploreBtn');
+    if(exploreBtn) {
+        exploreBtn.addEventListener('click', () => {
+            activatePage('venda');
+        });
+    }
+
+    // Contato com feedback dinâmico (simulação envio)
+    const contactForm = document.getElementById('formContato');
+    const feedback = document.getElementById('formFeedback');
+    if(contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const msg = document.getElementById('mensagem').value.trim();
+            if(nome === "" || email === "" || msg === "") {
+                feedback.innerText = "❌ Preencha todos os campos para enviar!";
+                feedback.style.color = "#facc15";
+            } else {
+                feedback.innerText = `✨ Obrigado ${nome}! Sua mensagem foi recebida. Em breve retornaremos. ✨`;
+                feedback.style.color = "#a5f3c3";
+                contactForm.reset();
+                setTimeout(() => {
+                    feedback.innerText = "";
+                }, 5000);
+            }
+        });
+    }
+
+    // Adicionar interações extras nos botões dinâmicos de produtos com alerta estilizado (simulação compra)
+    const allDynamicBtns = document.querySelectorAll('.btn-dynamic');
+    allDynamicBtns.forEach(btn => {
+        // Evitar duplicar no form
+        if(btn.closest('form')) return;
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const cardTitle = btn.closest('.card-content, .produto-card')?.querySelector('h3')?.innerText || 'produto';
+            // feedback interativo leve
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Processando...';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                alert(`⚽ Silva Arts Studio: ${cardTitle} adicionado ao carrinho! Entre em contato para finalizar. 💜💛`);
+            }, 300);
+        });
+    });
+</script>
+</body>
+</html>
